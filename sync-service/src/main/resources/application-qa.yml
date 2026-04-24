@@ -1,0 +1,7 @@
+spring:
+  data:
+    mongodb:
+      database: syncdb-qa
+logging:
+  level:
+    root: DEBUG

@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sync-service
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true   # IMPORTANT for readiness/liveness

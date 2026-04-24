@@ -1,0 +1,7 @@
+spring:
+  data:
+    mongodb:
+      database: syncdb-prod
+logging:
+  level:
+    root: WARN
