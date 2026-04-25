@@ -1,0 +1,34 @@
+FROM jenkins/jenkins:lts
+
+USER root
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install required tools
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    maven \
+    docker.io \
+ && rm -rf /var/lib/apt/lists/*
+
+# Install kubectl
+RUN curl -LO https://dl.k8s.io/release/v1.30.0/bin/linux/amd64/kubectl \
+ && chmod +x kubectl \
+ && mv kubectl /usr/local/bin/
+
+# Install kind
+RUN curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64 \
+ && chmod +x ./kind \
+ && mv ./kind /usr/local/bin/kind
+
+# Fix docker group permission
+ARG DOCKER_GID=984
+RUN groupmod -g ${DOCKER_GID} docker || groupadd -g ${DOCKER_GID} docker \
+ && usermod -aG docker jenkins
+
+# Prepare kube directory
+RUN mkdir -p /var/jenkins_home/.kube \
+ && chown -R jenkins:jenkins /var/jenkins_home/.kube
+
+USER jenkins

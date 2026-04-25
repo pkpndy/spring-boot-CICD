@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE = "sync-service:jenkins"
+        IMAGE = "sync-service:test-0.1"
         NAMESPACE = "qa"
     }
 
