@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE = "sync-service:test-0.1"
+        IMAGE = "sync-service:test-0.2"
         NAMESPACE = "qa"
     }
 
@@ -47,9 +47,9 @@ pipeline {
         stage('Health Check') {
             steps {
                 sh '''
-                kubectl port-forward svc/sync-service -n qa 8080:80 &
+                kubectl port-forward svc/sync-service -n qa 8082:80 &
                 sleep 5
-                curl -f http://localhost:8080/actuator/health
+                curl -f http://localhost:8082/actuator/health
                 '''
             }
         }
